@@ -1,4 +1,4 @@
-import { SHOP, type AppData } from './model'
+import { SHOP, type AppData } from './model.ts'
 
 export interface LevelProgress {
   level: number

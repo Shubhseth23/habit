@@ -1,5 +1,5 @@
-import type { AppData } from './model'
-import { addDays, dateKey, isHabitDueOn, parseDateKey } from './dates'
+import type { AppData } from './model.ts'
+import { addDays, dateKey, isHabitDueOn, parseDateKey } from './dates.ts'
 
 export interface DailyStat {
   key: string

@@ -1,4 +1,4 @@
-import { COMPANIONS, SHOP, type AppData, type CampItem, type Habit, type Weekday, createInitialData } from './model'
+import { COMPANIONS, SHOP, type AppData, type CampItem, type Habit, type Weekday, createInitialData } from './model.ts'
 
 const STORAGE_KEY = 'mosslight.data.v1'
 const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/

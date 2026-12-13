@@ -1,4 +1,4 @@
-import type { LevelProgress } from '../domain/progression'
+import type { LevelProgress } from '../domain/progression.ts'
 
 type MascotProps = {
   evolution: LevelProgress['evolution']

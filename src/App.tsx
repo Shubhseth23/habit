@@ -1,21 +1,20 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ChangeEvent } from 'react'
 import {
-  ArrowDownToLine, ArrowLeft, ArrowRight, Bell, BookOpen, CalendarDays, ChartColumnIncreasing,
+  ArrowDownToLine, ArrowRight, Bell, BookOpen, CalendarDays, ChartColumnIncreasing,
   Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, Coins, Download, Flame,
   Flower2, House, Leaf, ListTodo, LockKeyhole, Pause, Pencil, Play, Plus, RotateCcw,
   Settings, ShoppingBag, Sparkles, Sprout, Trees, Trophy, Upload, X,
 } from 'lucide-react'
 import Mascot from './components/Mascot'
 import ChartCard from './components/ChartCard'
-import { addDays, bestStreak, currentStreak, dateKey, formatShortDate, getCompletedHabitIds, isHabitDueOn, parseDateKey } from './domain/dates'
-import { addFocusSession, buyItem, collectFarm, farmCoinsReady, toggleHabitCompletion, placeCampItem } from './domain/economy'
-import { levelProgress, unlockedCampSize, farmCoinsPerHour } from './domain/progression'
-import { dailyStats, monthlyWeeklyStats, streakHistory } from './domain/stats'
-import { loadData, parseBackup, saveData } from './domain/storage'
-import { COMPANIONS, makeId, SHOP, WEEKDAYS, type AppData, type Habit, type Weekday } from './domain/model'
+import { addDays, bestStreak, currentStreak, dateKey, formatShortDate, getCompletedHabitIds, isHabitDueOn, parseDateKey } from './domain/dates.ts'
+import { addFocusSession, buyItem, collectFarm, farmCoinsReady, toggleHabitCompletion, placeCampItem } from './domain/economy.ts'
+import { levelProgress, unlockedCampSize, farmCoinsPerHour } from './domain/progression.ts'
+import { dailyStats, monthlyWeeklyStats, streakHistory } from './domain/stats.ts'
+import { loadData, parseBackup, saveData } from './domain/storage.ts'
+import { COMPANIONS, makeId, SHOP, WEEKDAYS, type AppData, type Habit, type Weekday } from './domain/model.ts'
 
 const ICONS = ['🌿', '💧', '📖', '🧘', '🚶', '🥗', '✍️', '🫧', '💤', '🎨', '☀️', '🪴']
-const DAY_MS = 24 * 60 * 60 * 1000
 
 type Page = 'today' | 'camp' | 'stats' | 'settings'
 type Toast = { title: string; detail?: string; kind?: 'success' | 'info' | 'error' }

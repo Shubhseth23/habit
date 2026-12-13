@@ -1,5 +1,5 @@
-import { COMPANIONS, SHOP, makeId, type AppData, type CampItem, type Companion, type FocusSession, type RewardClaim, type RewardKind } from './model'
-import { dateKey } from './dates'
+import { COMPANIONS, SHOP, makeId, type AppData, type CampItem, type Companion, type FocusSession, type RewardClaim, type RewardKind } from './model.ts'
+import { dateKey } from './dates.ts'
 
 export const HABIT_REWARD = { coins: 8, xp: 12 }
 export const FOCUS_REWARD = { coins: 16, xp: 20 }
@@ -34,7 +34,7 @@ export function award(data: AppData, claimId: string, kind: RewardKind, sourceId
   }
 }
 
-export function toggleHabitCompletion(data: AppData, habitId: string, date: string, now = new Date()): { data: AppData; reward?: ReturnType<typeof award>['result']; completed: boolean } {
+export function toggleHabitCompletion(data: AppData, habitId: string, date: string): { data: AppData; reward?: ReturnType<typeof award>['result']; completed: boolean } {
   const habit = data.habits.find((item) => item.id === habitId)
   if (!habit || habit.archivedAt) return { data, completed: false }
   const existing = new Set(data.completions[date] ?? [])

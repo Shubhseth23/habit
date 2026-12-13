@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import type { DailyStat } from '../domain/stats'
+import type { DailyStat } from '../domain/stats.ts'
 
 type ChartCardProps = {
   id: string

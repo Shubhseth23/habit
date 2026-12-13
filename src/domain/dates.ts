@@ -1,4 +1,4 @@
-import type { AppData, Habit, Weekday } from './model'
+import type { AppData, Habit, Weekday } from './model.ts'
 
 export const DAY_MS = 24 * 60 * 60 * 1000
 
